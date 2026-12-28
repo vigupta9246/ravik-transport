@@ -1,0 +1,16 @@
+{
+  "name": "RAVIK — Delhi NCR Transport & Logistics",
+  "short_name": "RAVIK",
+  "description": "Closed-body B2B transport & warehouse delivery fleet across Delhi NCR.",
+  "start_url": "/ravik-transport/",
+  "display": "standalone",
+  "background_color": "#08090C",
+  "theme_color": "#0D0F13",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%230D0F13'/%3E%3Cpath d='M48 150L84 42h36L84 150H48zm54 0l24-72h30l-24 72h-30z' fill='%23FF4D15'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
