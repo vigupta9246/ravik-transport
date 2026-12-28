@@ -1313,7 +1313,7 @@ section[id] {
 }
 
 .fp-tab {
-  padding: 26px 28px;
+  padding: 20px 26px;
   border-bottom: 1px solid var(--bone-line);
   text-align: left;
   transition: background-color 220ms ease, color 220ms ease;
@@ -1341,7 +1341,7 @@ section[id] {
 
 .fp-tab__code {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--vermilion);
@@ -1350,17 +1350,17 @@ section[id] {
 
 .fp-tab__name {
   font-family: var(--font-poster);
-  font-size: 1.95rem;
+  font-size: 1.72rem;
   font-weight: 800;
   text-transform: uppercase;
   line-height: 1;
-  margin-top: 6px;
+  margin-top: 5px;
 }
 
 .fp-tab__meta {
-  font-size: 0.87rem;
+  font-size: 0.84rem;
   color: var(--ink-muted);
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .fp-tab.is-active .fp-tab__meta {

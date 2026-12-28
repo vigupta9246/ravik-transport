@@ -148,38 +148,49 @@ const NCR_GRID = {
 };
 
 const FLEET_DATA = {
-  city: {
+  ace: {
     sub: 'Class 01 / Last-Mile & Furniture',
-    title: 'Mini Pickup / Tempo',
-    count: '10',
-    countLbl: 'Part of Goods Fleet',
-    size: '7ft – 8ft Deck',
-    load: '750 kg – 1.7 Ton*',
+    title: 'Tata Ace',
+    count: '09',
+    countLbl: 'Active Own Units',
+    size: '~7ft Load Deck',
+    load: 'Up to 750–900 kg*',
     use: 'Furniture & Retail',
     avail: 'Spot / Monthly',
-    selectVal: 'Mini Pickup / Tempo'
+    selectVal: 'Tata Ace (9 Units Available)'
+  },
+  bolero: {
+    sub: 'Class 02 / Heavy-Duty Pickup',
+    title: 'Bolero Pik-Up',
+    count: '01',
+    countLbl: 'Active Own Unit',
+    size: '~8ft Load Deck',
+    load: 'Up to 1.2–1.7 Ton*',
+    use: 'Warehouse & Highway',
+    avail: 'Spot / Monthly',
+    selectVal: 'Bolero Pik-Up (1 Unit)'
   },
   container: {
-    sub: 'Class 02 / Warehouse & Highway',
-    title: 'Closed Container / Canter',
-    count: '10',
-    countLbl: 'Part of Goods Fleet',
-    size: '14ft – 20ft Body',
-    load: '3.5 – 6.5 Ton*',
+    sub: 'Class 03 / Closed-Body Highway FTL',
+    title: '14ft & 17ft Container',
+    count: 'FTL',
+    countLbl: 'Closed Body Trucks',
+    size: '14ft & 17ft Closed',
+    load: '3.5 – 5 Ton Class*',
     use: 'Bulk Warehouse FTL',
-    avail: 'Contract Priority',
-    selectVal: 'Closed Container / Canter'
+    avail: 'On-Demand / Contract',
+    selectVal: '14ft / 17ft Closed Container'
   },
   cab: {
-    sub: 'Class 03 / Executive & Site Visit',
-    title: 'Corporate AC Cab',
+    sub: 'Class 04 / Executive & Site Visit',
+    title: 'Maruti Suzuki Dzire',
     count: '01',
-    countLbl: 'Dedicated Sedan Unit',
-    size: '4 Pax + AC',
-    load: 'Managers / Docs',
-    use: 'Audits & Visits',
+    countLbl: 'Dedicated AC Cab',
+    size: '4 Pax + AC Sedan',
+    load: 'Audits / Docs',
+    use: 'Site & Client Visits',
     avail: 'On-Call NCR',
-    selectVal: 'Corporate AC Cab (1 Unit)'
+    selectVal: 'Maruti Suzuki Dzire Cab (1 Unit)'
   }
 };
 
@@ -404,7 +415,7 @@ function initFleetSwitcher() {
   const spAvail = document.getElementById('sp-avail');
   const enquire = document.getElementById('fleet-enquire-btn');
 
-  let activeFleet = 'city';
+  let activeFleet = 'ace';
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
