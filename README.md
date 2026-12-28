@@ -1,24 +1,14 @@
 # RAVIK — Delhi NCR Transport & Warehouse Logistics
 
-Static B2B website for **RAVIK** (owner-operated by **Vicky Kumar Sah**, 10+ years experience) — 10 commercial goods vehicles + 1 corporate cab serving Delhi NCR industrial & warehousing hubs (Delhi, Gurugram/Manesar, Faridabad, Noida, Ghaziabad, Bhiwadi, Alwar, Sonipat/Kundli, Panipat, Rohtak, Jhajjar, Rewari & Bhiwani).
+Multi-page B2B website for **RAVIK** (owner-operated by **Vicky Kumar Sah**, 10+ years experience) based in Ghitorni, Mehrauli-Gurgaon Road, New Delhi 110030.
+
+## Pages
+- `index.html` — Executive Home, WoodenStreet highlight, 3-portal navigation & fleet snapshot
+- `services.html` — Full B2B capabilities, WoodenStreet case feature & 4-step onboarding
+- `fleet.html` — Interactive switcher & technical comparison (9 Tata Ace, 1 Bolero Pik-Up, 14ft & 17ft Closed Container, 1 Maruti Suzuki Dzire cab)
+- `coverage.html` — Interactive Delhi NCR corridor radar map & industrial hub directory
+- `about.html` — Founder profile, regional-vs-broker comparison & Ghitorni office details
+- `contact.html` — Dispatch Quote Console (`RVK-XXXX` WhatsApp ticket generator with cross-page pre-fill) & FAQ
 
 ## Quick Customization
-
-Open [`script.js`](script.js) and update `RAVIK_CONFIG`:
-
-```js
-const RAVIK_CONFIG = {
-  brand: 'RAVIK',
-  owner: 'Vicky Kumar Sah',
-  phoneDisplay: '+91 XXXXX XXXXX',
-  whatsappNumber: '91XXXXXXXXXX', // country code + 10-digit number
-  email: 'contact@raviktransport.in',
-  address: 'Your Yard / Office Address'
-};
-```
-
-You can also update the exact vehicle breakdown in `FLEET_DATA` inside `script.js` and `index.html`, and replace images inside `assets/` with real fleet photos anytime.
-
-## Hosting
-
-Deployed free via **GitHub Pages** from the `main` branch. You can also connect this repository to **Cloudflare Pages** (unlimited static bandwidth) and attach a custom `.in` domain.
+Update contact details, WhatsApp number, or vehicle lineup inside `RAVIK_CONFIG` and `FLEET_DATA` in [`script.js`](script.js).

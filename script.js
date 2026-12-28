@@ -259,25 +259,19 @@ function initScrollUI() {
     }
   }, { passive: true });
 
-  // Active nav highlight
-  const sections = ['proof', 'network', 'services', 'fleet', 'owner', 'faq']
-    .map(id => document.getElementById(id))
-    .filter(Boolean);
-  const links = document.querySelectorAll('.nav-menu a');
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === `#${e.target.id}`));
-      }
-    });
-  }, { rootMargin: '-38% 0px -52% 0px' });
-  sections.forEach(s => io.observe(s));
+  // Highlight current page in top nav
+  const pageName = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  document.querySelectorAll('.nav-menu a').forEach(a => {
+    const href = (a.getAttribute('href') || '').toLowerCase();
+    a.classList.toggle('is-active', href === pageName || (pageName === '' && href === 'index.html'));
+  });
 }
 
 function initMobileDrawer() {
   const btn = document.getElementById('hamburger');
   const close = document.getElementById('drawer-close');
   const overlay = document.getElementById('drawer-overlay');
+  if (!btn || !overlay) return;
 
   const setOpen = open => {
     overlay.classList.toggle('is-open', open);
@@ -286,14 +280,15 @@ function initMobileDrawer() {
     document.body.style.overflow = open ? 'hidden' : '';
   };
 
-  btn?.addEventListener('click', () => setOpen(true));
+  btn.addEventListener('click', () => setOpen(true));
   close?.addEventListener('click', () => setOpen(false));
-  overlay?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
 }
 
 /* Scroll Reveals + Curtain Image Reveals */
 function initReveals() {
   const els = document.querySelectorAll('.rv, .js-curtain');
+  if (!els.length) return;
   if (!('IntersectionObserver' in window)) {
     els.forEach(e => e.classList.add('is-in'));
     return;
@@ -305,19 +300,20 @@ function initReveals() {
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.14 });
+  }, { threshold: 0.1 });
   els.forEach(e => io.observe(e));
 }
 
 /* Hero Metric Count-Up */
 function initCounters() {
   const counters = document.querySelectorAll('.counter[data-target]');
+  if (!counters.length) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   counters.forEach(el => {
     const target = Number(el.dataset.target);
     if (reduced) { el.textContent = target; return; }
     const start = performance.now();
-    const dur = 1100;
+    const dur = 1050;
     const step = now => {
       const p = Math.min(1, (now - start) / dur);
       const eased = 1 - Math.pow(1 - p, 3);
@@ -340,6 +336,8 @@ function initNcrRadar() {
   const modeEl = document.getElementById('b-mode');
   const zonesEl = document.getElementById('b-zones');
   const bookBtn = document.getElementById('b-book-btn');
+
+  if (!nodes.length || !cityEl) return;
 
   let current = 'gurugram';
 
@@ -382,21 +380,17 @@ function initNcrRadar() {
 
   bookBtn?.addEventListener('click', () => {
     const data = NCR_GRID[current];
-    const pickup = document.getElementById('q-pickup');
-    if (pickup && data) pickup.value = data.select;
-    document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => document.getElementById('q-company')?.focus(), 480);
+    if (!data) return;
+    window.location.href = `contact.html?pickup=${encodeURIComponent(data.select)}`;
   });
 }
 
-/* Service Row Click → Pre-fill Quote Form */
+/* Service Row Click → Navigate to Quote Console with pre-selected service */
 function initServiceRows() {
   document.querySelectorAll('.s-row[data-jump-service]').forEach(row => {
     row.addEventListener('click', () => {
-      const sel = document.getElementById('q-service');
-      if (sel) sel.value = row.dataset.jumpService;
-      document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => document.getElementById('q-company')?.focus(), 480);
+      const service = row.dataset.jumpService;
+      window.location.href = `contact.html?service=${encodeURIComponent(service)}`;
     });
   });
 }
@@ -414,6 +408,8 @@ function initFleetSwitcher() {
   const spUse = document.getElementById('sp-use');
   const spAvail = document.getElementById('sp-avail');
   const enquire = document.getElementById('fleet-enquire-btn');
+
+  if (!tabs.length || !cls) return;
 
   let activeFleet = 'ace';
 
@@ -440,20 +436,17 @@ function initFleetSwitcher() {
 
   enquire?.addEventListener('click', () => {
     const d = FLEET_DATA[activeFleet];
-    const veh = document.getElementById('q-vehicle');
-    if (veh && d) veh.value = d.selectVal;
-    if (activeFleet === 'cab') {
-      const srv = document.getElementById('q-service');
-      if (srv) srv.value = 'Corporate Cab Booking';
-    }
-    document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => document.getElementById('q-company')?.focus(), 480);
+    if (!d) return;
+    const params = new URLSearchParams({ vehicle: d.selectVal });
+    if (activeFleet === 'cab') params.set('service', 'Corporate Cab Booking');
+    window.location.href = `contact.html?${params.toString()}`;
   });
 }
 
 /* FAQ Accordion */
 function initFaq() {
   const items = document.querySelectorAll('.faq-item');
+  if (!items.length) return;
   items.forEach(item => {
     const btn = item.querySelector('.faq-q');
     const panel = item.querySelector('.faq-a');
@@ -473,9 +466,23 @@ function initFaq() {
   });
 }
 
-/* Quote Dispatch Console */
+/* Quote Dispatch Console (with URL query param pre-filling) */
 function initQuoteConsole() {
   const form = document.getElementById('quote-form');
+  if (!form) return;
+
+  // Read cross-page query parameters
+  const params = new URLSearchParams(window.location.search);
+  const prePickup = params.get('pickup');
+  const preDrop = params.get('drop');
+  const preService = params.get('service');
+  const preVehicle = params.get('vehicle');
+
+  if (prePickup) document.getElementById('q-pickup').value = prePickup;
+  if (preDrop) document.getElementById('q-drop').value = preDrop;
+  if (preService) document.getElementById('q-service').value = preService;
+  if (preVehicle) document.getElementById('q-vehicle').value = preVehicle;
+
   const out = document.getElementById('ticket-out');
   const pre = document.getElementById('ticket-pre');
   const tid = document.getElementById('ticket-id');
@@ -544,7 +551,7 @@ function initQuoteConsole() {
     if (data) render(data);
   });
 
-  directWa.addEventListener('click', () => {
+  directWa?.addEventListener('click', () => {
     const data = makeTicket();
     if (!data) return;
     render(data);
@@ -552,7 +559,7 @@ function initQuoteConsole() {
     if (url) window.open(url, '_blank', 'noopener');
   });
 
-  copy.addEventListener('click', async () => {
+  copy?.addEventListener('click', async () => {
     if (!lastMsg) return;
     try {
       await navigator.clipboard.writeText(lastMsg);

@@ -1920,12 +1920,496 @@ section[id] {
 }
 
 /* ============================================================
+   MULTI-PAGE COMPONENTS (Sub-page Hero, Tables, Portals, CTA)
+   ============================================================ */
+.page-hero {
+  background: var(--carbon-950);
+  color: var(--paper);
+  padding: calc(var(--nav-h) + clamp(54px, 7vw, 96px)) 0 clamp(48px, 6vw, 76px);
+  border-bottom: 1px solid var(--carbon-line-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 20%, rgba(255, 77, 21, 0.14), transparent 48%);
+  pointer-events: none;
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 36px;
+  align-items: end;
+}
+
+.page-hero__crumb {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--paper-muted);
+  margin-bottom: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.page-hero__crumb a:hover {
+  color: var(--vermilion);
+}
+
+.page-hero__title {
+  font-family: var(--font-poster);
+  font-size: clamp(3.4rem, 8.6vw, 7.2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.page-hero__title span {
+  color: var(--vermilion);
+}
+
+.page-hero__lead {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--paper-muted);
+  max-width: 440px;
+  justify-self: end;
+}
+
+/* Home 3-Way Editorial Portal Grid */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--bone-line-strong);
+  border-left: 1px solid var(--bone-line-strong);
+}
+
+.portal-card {
+  padding: clamp(28px, 3vw, 40px);
+  border-right: 1px solid var(--bone-line-strong);
+  border-bottom: 1px solid var(--bone-line-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 290px;
+  transition: background-color 260ms var(--ease-expo), color 260ms var(--ease-expo);
+}
+
+.portal-card:hover {
+  background: var(--carbon-950);
+  color: var(--paper);
+}
+
+.portal-card__idx {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--vermilion);
+}
+
+.portal-card__title {
+  font-family: var(--font-poster);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.94;
+  margin-top: 18px;
+}
+
+.portal-card__desc {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  margin-top: 14px;
+  line-height: 1.55;
+  flex-grow: 1;
+  transition: color 220ms ease;
+}
+
+.portal-card:hover .portal-card__desc {
+  color: var(--paper-muted);
+}
+
+.portal-card__link {
+  margin-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--bone-line);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: border-color 220ms ease, color 220ms ease;
+}
+
+.portal-card:hover .portal-card__link {
+  border-top-color: var(--carbon-line-strong);
+  color: var(--vermilion);
+}
+
+/* Home Compact Fleet Snapshot Strip */
+.fleet-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--carbon-line-strong);
+  border-left: 1px solid var(--carbon-line-strong);
+}
+
+.fstrip-card {
+  border-right: 1px solid var(--carbon-line-strong);
+  border-bottom: 1px solid var(--carbon-line-strong);
+  display: flex;
+  flex-direction: column;
+  background: var(--carbon-900);
+  transition: background-color 220ms ease;
+}
+
+.fstrip-card:hover {
+  background: var(--carbon-850);
+}
+
+.fstrip-card__img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--carbon-950);
+}
+
+.fstrip-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms var(--ease-expo);
+}
+
+.fstrip-card:hover .fstrip-card__img img {
+  transform: scale(1.05);
+}
+
+.fstrip-card__body {
+  padding: 20px;
+}
+
+.fstrip-card__k {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+.fstrip-card__name {
+  font-family: var(--font-poster);
+  font-size: 1.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.96;
+  color: #FFFFFF;
+  margin-top: 6px;
+}
+
+.fstrip-card__meta {
+  font-size: 0.85rem;
+  color: var(--paper-muted);
+  margin-top: 6px;
+}
+
+/* Technical Fleet Comparison Table */
+.spec-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--bone-line-strong);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  background: var(--bone-50);
+}
+
+.spec-table th {
+  text-align: left;
+  padding: 16px 20px;
+  background: var(--carbon-950);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+
+.spec-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--bone-line);
+  font-size: 0.93rem;
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+.spec-table tr:last-child td {
+  border-bottom: none;
+}
+
+.spec-table tr:hover td {
+  background: var(--bone-200);
+}
+
+.spec-table td strong {
+  font-family: var(--font-poster);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  display: block;
+  line-height: 1;
+}
+
+/* 4-Step Onboarding Band */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--carbon-line-strong);
+  border-left: 1px solid var(--carbon-line-strong);
+}
+
+.step-cell {
+  padding: 30px 24px;
+  border-right: 1px solid var(--carbon-line-strong);
+  border-bottom: 1px solid var(--carbon-line-strong);
+}
+
+.step-cell__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--vermilion);
+  letter-spacing: 0.12em;
+}
+
+.step-cell h3 {
+  font-family: var(--font-poster);
+  font-size: 1.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.96;
+  color: #FFFFFF;
+  margin-top: 16px;
+}
+
+.step-cell p {
+  font-size: 0.91rem;
+  color: var(--paper-muted);
+  margin-top: 10px;
+  line-height: 1.55;
+}
+
+/* Corridor Directory Grid (SEO Hub Breakdown) */
+.corridor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--bone-line-strong);
+  border-left: 1px solid var(--bone-line-strong);
+}
+
+.corridor-card {
+  padding: 30px 28px;
+  border-right: 1px solid var(--bone-line-strong);
+  border-bottom: 1px solid var(--bone-line-strong);
+  background: var(--bone-50);
+}
+
+.corridor-card__k {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--vermilion);
+}
+
+.corridor-card h3 {
+  font-family: var(--font-poster);
+  font-size: 2.15rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.94;
+  margin-top: 8px;
+}
+
+.corridor-card p {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  margin-top: 10px;
+}
+
+.corridor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.corridor-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border: 1px solid var(--bone-line-strong);
+  color: var(--ink);
+}
+
+/* Why NCR Specialist vs Broker Matrix */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--bone-line-strong);
+}
+
+.compare-col {
+  padding: clamp(28px, 3.5vw, 44px);
+}
+
+.compare-col--ravik {
+  background: var(--carbon-950);
+  color: var(--paper);
+}
+
+.compare-col--broker {
+  background: var(--bone-200);
+  color: var(--ink);
+}
+
+.compare-col h3 {
+  font-family: var(--font-poster);
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin-top: 10px;
+  margin-bottom: 22px;
+}
+
+.compare-col li {
+  padding: 13px 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.24);
+  font-size: 0.95rem;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.compare-col--ravik li::before {
+  content: '✓';
+  color: var(--vermilion);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.compare-col--broker li::before {
+  content: '—';
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+/* Office Address Banner */
+.office-card {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  border: 1px solid var(--bone-line-strong);
+  background: var(--bone-50);
+}
+
+.office-card__info {
+  padding: clamp(28px, 3.5vw, 44px);
+}
+
+.office-card__info h3 {
+  font-family: var(--font-poster);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.94;
+  margin-top: 10px;
+}
+
+.office-card__info p {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-top: 12px;
+  max-width: 520px;
+}
+
+.office-card__side {
+  background: var(--carbon-950);
+  color: var(--paper);
+  padding: clamp(28px, 3.5vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Bold Full-Width Conversion CTA Band */
+.cta-band {
+  background: var(--vermilion);
+  color: #FFFFFF;
+  padding: clamp(54px, 7vw, 84px) 0;
+}
+
+.cta-band__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.cta-band h2 {
+  font-family: var(--font-poster);
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  color: #FFFFFF;
+}
+
+.cta-band__btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-sharp--white {
+  background: #FFFFFF;
+  color: var(--carbon-950);
+}
+
+.btn-sharp--white:hover {
+  background: var(--carbon-950);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* ============================================================
    Responsive Breakpoints
    ============================================================ */
 @media (max-width: 1120px) {
   .nav-menu { display: none; }
   .hamburger { display: inline-flex; }
   .hero__bottom-grid { grid-template-columns: 1fr; gap: 22px; }
+  .page-hero__inner,
   .ws-grid,
   .ncr-head,
   .ncr-stage,
@@ -1933,11 +2417,18 @@ section[id] {
   .fleet-showcase,
   .owner-lower,
   .quote-grid,
-  .faq-wrap {
+  .faq-wrap,
+  .compare-grid,
+  .office-card {
     grid-template-columns: 1fr;
   }
+  .page-hero__lead,
   .ncr-head p,
   .services-intro p { justify-self: start; }
+  .portal-grid { grid-template-columns: 1fr; }
+  .fleet-strip-grid,
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .corridor-grid { grid-template-columns: 1fr; }
   .ncr-map-pane { border-right: none; border-bottom: 1px solid var(--carbon-line-strong); }
   .fleet-picker { border-left: none; border-top: 1px solid var(--bone-line-strong); }
   .fleet-stage { min-height: 360px; }
@@ -1955,6 +2446,8 @@ section[id] {
   .hero__stats { flex-wrap: wrap; gap: 20px; }
   .hero__ctas .btn-sharp { width: 100%; }
   .ws-stamp,
+  .fleet-strip-grid,
+  .steps-grid,
   .cf-grid,
   .cf-actions,
   .footer-cols {

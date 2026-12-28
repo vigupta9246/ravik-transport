@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delhi NCR Route Grid &amp; Industrial Corridors — RAVIK</title>
+  <meta name="description" content="Explore RAVIK's dedicated Delhi NCR transport network covering Delhi, Gurugram, Manesar, Faridabad, Noida, Ghaziabad, Bhiwadi, Alwar, Rewari, Sonipat, Panipat, Rohtak, Jhajjar &amp; Bhiwani." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D0F13'/%3E%3Cpath d='M8 25L14 7h6l-6 18H8zm9 0l4-12h5l-4 12h-5z' fill='%23FF4D15'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-nav" id="site-nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand-mark" aria-label="RAVIK Home">
+        <span class="brand-mark__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 19L9.5 5H14L8.5 19H4Z" fill="#FFFFFF"/>
+            <path d="M12.5 19L16 10H20L16.5 19H12.5Z" fill="#FFFFFF" opacity="0.72"/>
+          </svg>
+        </span>
+        <span class="brand-mark__word">RAVIK</span>
+        <span class="brand-mark__sub">NCR Transport<br/>&amp; Logistics</span>
+      </a>
+      <nav class="nav-menu" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="fleet.html">Fleet</a>
+        <a href="coverage.html">NCR Grid</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <a href="contact.html" class="btn-sharp btn-sharp--vermilion nav-cta">Get Rate <span class="arrow">↗</span></a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer-overlay">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="brand-mark__word" style="font-size:2rem;color:#fff;">RAVIK<span style="color:var(--vermilion);">.</span></span>
+      <button class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="drawer-links" aria-label="Mobile menu">
+      <a href="index.html">Home <span>↗</span></a>
+      <a href="services.html">Services <span>↗</span></a>
+      <a href="fleet.html">Fleet <span>↗</span></a>
+      <a href="coverage.html">NCR Grid <span>↗</span></a>
+      <a href="about.html">About <span>↗</span></a>
+      <a href="contact.html">Contact <span>↗</span></a>
+    </nav>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="contact.html" class="btn-sharp btn-sharp--vermilion" style="flex:1;">Get Quote ↗</a>
+      <a href="contact.html" class="btn-sharp btn-sharp--wa" data-wa-link style="flex:1;">WhatsApp</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap page-hero__inner">
+        <div>
+          <div class="page-hero__crumb"><a href="index.html">Home</a> <span>/</span> <span>NCR Grid</span></div>
+          <h1 class="page-hero__title">NCR <span>NETWORK.</span></h1>
+        </div>
+        <p class="page-hero__lead">
+          100% focused on Delhi NCR &amp; adjoining industrial belts — never scattered across India, so you get faster reporting and tighter route reliability.
+        </p>
+      </div>
+    </section>
+
+    <!-- Full-Bleed Dark Interactive Radar Map -->
+    <section class="ncr-band" id="network">
+      <div class="wrap">
+        <div class="section-index-row section-index-row--dark rv">
+          <span class="section-index-row__code">[01] Interactive Corridor Radar</span>
+          <span class="section-index-row__tag">NH-48 &middot; NH-44 &middot; NH-19 &middot; KMP &middot; DME</span>
+        </div>
+
+        <div class="ncr-stage rv">
+          <div class="ncr-map-pane">
+            <div class="ncr-map-pane__bar">
+              <span><i class="live-dot"></i>Interactive NCR Dispatch Grid</span>
+              <span>Click Pin / City Name</span>
+            </div>
+
+            <svg class="ncr-svg" viewBox="0 0 640 430" role="img" aria-label="Interactive Delhi NCR Route Map">
+              <circle cx="348" cy="198" r="84" fill="none" stroke="rgba(244,242,237,0.07)" stroke-dasharray="3 6" />
+              <circle cx="348" cy="198" r="164" fill="none" stroke="rgba(244,242,237,0.06)" stroke-dasharray="3 8" />
+              <circle cx="348" cy="198" r="246" fill="none" stroke="rgba(244,242,237,0.04)" />
+
+              <g fill="none" stroke="rgba(244,242,237,0.22)" stroke-width="1.5">
+                <path d="M348 198 L342 128 L334 54" />
+                <path d="M348 198 L220 146 L94 158" />
+                <path d="M348 198 L216 218 L94 158" />
+                <path d="M348 198 L296 256 L268 320 L242 388" />
+                <path d="M296 256 L188 308" />
+                <path d="M348 198 L392 294" />
+                <path d="M348 198 L472 158" />
+                <path d="M348 198 L484 240" />
+                <path d="M342 128 L220 146 L216 218 L296 256 L392 294" stroke="rgba(244,242,237,0.16)" stroke-dasharray="5 5" />
+                <path d="M472 158 L484 240" stroke="rgba(244,242,237,0.14)" stroke-dasharray="4 4" />
+              </g>
+
+              <path id="active-beam" class="beam-line" d="M348 198 L296 256" />
+
+              <g font-family="Space Mono, monospace" font-size="9" fill="rgba(244,242,237,0.44)">
+                <text x="350" y="94">NH-44</text>
+                <text x="246" y="124">KMP Expwy</text>
+                <text x="270" y="158">NH-9</text>
+                <text x="412" y="171">NH-9 / DME</text>
+                <text x="382" y="248">NH-19</text>
+                <text x="284" y="220">NH-48</text>
+              </g>
+
+              <g font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="800" letter-spacing="2.2" fill="rgba(244,242,237,0.09)">
+                <text x="44" y="64">HARYANA</text>
+                <text x="456" y="76">UTTAR PRADESH</text>
+                <text x="34" y="394">RAJASTHAN RIM</text>
+              </g>
+
+              <g class="radar-node" data-city="delhi" tabindex="0" role="button" aria-label="Delhi">
+                <circle class="r-pulse" cx="348" cy="198" r="14" />
+                <circle class="r-dot" cx="348" cy="198" r="7.5" />
+                <text class="r-lbl" x="364" y="202">DELHI [HUB]</text>
+              </g>
+              <g class="radar-node" data-city="panipat" tabindex="0" role="button" aria-label="Panipat">
+                <circle class="r-pulse" cx="334" cy="54" r="13" />
+                <circle class="r-dot" cx="334" cy="54" r="5.5" />
+                <text class="r-lbl" x="348" y="58">PANIPAT</text>
+              </g>
+              <g class="radar-node" data-city="sonipat" tabindex="0" role="button" aria-label="Sonipat">
+                <circle class="r-pulse" cx="342" cy="128" r="13" />
+                <circle class="r-dot" cx="342" cy="128" r="5.5" />
+                <text class="r-lbl" x="356" y="132">SONIPAT / KUNDLI</text>
+              </g>
+              <g class="radar-node" data-city="ghaziabad" tabindex="0" role="button" aria-label="Ghaziabad">
+                <circle class="r-pulse" cx="472" cy="158" r="13" />
+                <circle class="r-dot" cx="472" cy="158" r="5.5" />
+                <text class="r-lbl" x="488" y="162">GHAZIABAD</text>
+              </g>
+              <g class="radar-node" data-city="noida" tabindex="0" role="button" aria-label="Noida">
+                <circle class="r-pulse" cx="484" cy="240" r="13" />
+                <circle class="r-dot" cx="484" cy="240" r="6" />
+                <text class="r-lbl" x="498" y="244">NOIDA / GR. NOIDA</text>
+              </g>
+              <g class="radar-node" data-city="faridabad" tabindex="0" role="button" aria-label="Faridabad">
+                <circle class="r-pulse" cx="392" cy="294" r="13" />
+                <circle class="r-dot" cx="392" cy="294" r="6" />
+                <text class="r-lbl" x="408" y="298">FARIDABAD</text>
+              </g>
+              <g class="radar-node is-active" data-city="gurugram" tabindex="0" role="button" aria-label="Gurugram">
+                <circle class="r-pulse" cx="296" cy="256" r="14" />
+                <circle class="r-dot" cx="296" cy="256" r="6.5" />
+                <text class="r-lbl" x="280" y="261" text-anchor="end">GURUGRAM / MANESAR</text>
+              </g>
+              <g class="radar-node" data-city="bhiwadi" tabindex="0" role="button" aria-label="Bhiwadi">
+                <circle class="r-pulse" cx="268" cy="320" r="13" />
+                <circle class="r-dot" cx="268" cy="320" r="6" />
+                <text class="r-lbl" x="284" y="324">BHIWADI / DHARUHERA</text>
+              </g>
+              <g class="radar-node" data-city="alwar" tabindex="0" role="button" aria-label="Alwar">
+                <circle class="r-pulse" cx="242" cy="388" r="13" />
+                <circle class="r-dot" cx="242" cy="388" r="5.5" />
+                <text class="r-lbl" x="258" y="392">ALWAR BELT</text>
+              </g>
+              <g class="radar-node" data-city="rewari" tabindex="0" role="button" aria-label="Rewari">
+                <circle class="r-pulse" cx="188" cy="308" r="13" />
+                <circle class="r-dot" cx="188" cy="308" r="5.5" />
+                <text class="r-lbl" x="172" y="312" text-anchor="end">REWARI</text>
+              </g>
+              <g class="radar-node" data-city="jhajjar" tabindex="0" role="button" aria-label="Jhajjar">
+                <circle class="r-pulse" cx="216" cy="218" r="13" />
+                <circle class="r-dot" cx="216" cy="218" r="5.5" />
+                <text class="r-lbl" x="200" y="222" text-anchor="end">JHAJJAR</text>
+              </g>
+              <g class="radar-node" data-city="rohtak" tabindex="0" role="button" aria-label="Rohtak">
+                <circle class="r-pulse" cx="220" cy="146" r="13" />
+                <circle class="r-dot" cx="220" cy="146" r="5.5" />
+                <text class="r-lbl" x="204" y="143" text-anchor="end">ROHTAK</text>
+              </g>
+              <g class="radar-node" data-city="bhiwani" tabindex="0" role="button" aria-label="Bhiwani">
+                <circle class="r-pulse" cx="94" cy="158" r="13" />
+                <circle class="r-dot" cx="94" cy="158" r="5.5" />
+                <text class="r-lbl" x="78" y="162" text-anchor="end">BHIWANI</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="ncr-board" aria-live="polite">
+            <div>
+              <div class="board-top__k" id="b-corridor">NH-48 South-West Corridor</div>
+              <h3 class="board-city" id="b-city">Gurugram / Manesar</h3>
+              <p class="board-desc" id="b-desc">
+                Prime consumption &amp; warehousing belt linking corporate showrooms, 3PL hubs, and IMT Manesar factory gates with daily dependable dispatch.
+              </p>
+              <div class="board-meta">
+                <div class="board-row"><span>Highways</span><span id="b-hw">NH-48 / KMP / Dwarka</span></div>
+                <div class="board-row"><span>Dispatch Mode</span><span id="b-mode">Contracts &amp; Same-Day FTL</span></div>
+                <div class="board-row"><span>Coverage Status</span><span style="color:var(--vermilion);">ACTIVE DAILY</span></div>
+              </div>
+              <div class="board-zones" id="b-zones">
+                <span class="board-zone">IMT Manesar</span>
+                <span class="board-zone">Bilaspur</span>
+                <span class="board-zone">Kherki Daula</span>
+                <span class="board-zone">Garhi Harsaru</span>
+                <span class="board-zone">Udyog Vihar</span>
+              </div>
+            </div>
+            <div class="board-actions">
+              <button type="button" class="btn-sharp btn-sharp--vermilion" id="b-book-btn">Book From Gurugram <span class="arrow">↗</span></button>
+              <a href="contact.html?service=Monthly%20Dedicated%20Contract" class="btn-sharp btn-sharp--ghost-light">Monthly Contract Inquiry</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="route-index rv" id="route-index">
+          <button type="button" class="route-btn" data-city="delhi"><span class="idx">01</span>Delhi</button>
+          <button type="button" class="route-btn is-active" data-city="gurugram"><span class="idx">02</span>Gurugram</button>
+          <button type="button" class="route-btn" data-city="faridabad"><span class="idx">03</span>Faridabad</button>
+          <button type="button" class="route-btn" data-city="noida"><span class="idx">04</span>Noida</button>
+          <button type="button" class="route-btn" data-city="ghaziabad"><span class="idx">05</span>Ghaziabad</button>
+          <button type="button" class="route-btn" data-city="bhiwadi"><span class="idx">06</span>Bhiwadi</button>
+          <button type="button" class="route-btn" data-city="alwar"><span class="idx">07</span>Alwar</button>
+          <button type="button" class="route-btn" data-city="sonipat"><span class="idx">08</span>Sonipat</button>
+          <button type="button" class="route-btn" data-city="panipat"><span class="idx">09</span>Panipat</button>
+          <button type="button" class="route-btn" data-city="rohtak"><span class="idx">10</span>Rohtak</button>
+          <button type="button" class="route-btn" data-city="jhajjar"><span class="idx">11</span>Jhajjar</button>
+          <button type="button" class="route-btn" data-city="rewari"><span class="idx">12</span>Rewari</button>
+          <button type="button" class="route-btn" data-city="bhiwani"><span class="idx">13</span>Bhiwani</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corridor Directory (SEO Industrial Breakdown) -->
+    <section class="editorial-band">
+      <div class="wrap">
+        <div class="section-index-row rv">
+          <span class="section-index-row__code">[02] Industrial Corridor Directory</span>
+          <span class="section-index-row__tag">Key Warehousing &amp; Factory Clusters</span>
+        </div>
+
+        <div class="corridor-grid rv">
+          <article class="corridor-card">
+            <span class="corridor-card__k">Corridor 01 &middot; NH-48 South-West</span>
+            <h3>Gurugram, Bhiwadi &amp; Alwar</h3>
+            <p>High-frequency commercial link connecting Ghitorni/MG Road, Gurugram showrooms, IMT Manesar, Rajasthan RIICO plants, Rewari &amp; Alwar belt.</p>
+            <div class="corridor-tags">
+              <span>Gurugram</span><span>IMT Manesar</span><span>Bilaspur</span><span>Bhiwadi RIICO</span><span>Dharuhera</span><span>Rewari</span><span>Alwar</span>
+            </div>
+          </article>
+
+          <article class="corridor-card">
+            <span class="corridor-card__k">Corridor 02 &middot; NH-44 North</span>
+            <h3>Sonipat, Kundli &amp; Panipat</h3>
+            <p>Serving large Grade-A logistics parks along NH-44, UER-II &amp; KMP plus Panipat textile, furnishing, and industrial clusters into Delhi.</p>
+            <div class="corridor-tags">
+              <span>Sonipat</span><span>Kundli Indl.</span><span>Rai HSIIDC</span><span>Murthal</span><span>Panipat Sec 29</span>
+            </div>
+          </article>
+
+          <article class="corridor-card">
+            <span class="corridor-card__k">Corridor 03 &middot; NH-19 &amp; NH-9 East</span>
+            <h3>Faridabad, Noida &amp; Ghaziabad</h3>
+            <p>Daily manufacturing, electronics, furniture, and D2C fulfillment runs across South-East and East NCR industrial hubs and ICD Dadri.</p>
+            <div class="corridor-tags">
+              <span>IMT Faridabad</span><span>Palwal</span><span>Noida Sec 62/63</span><span>Greater Noida</span><span>Dadri ICD</span><span>Sahibabad</span><span>Ghaziabad</span>
+            </div>
+          </article>
+
+          <article class="corridor-card">
+            <span class="corridor-card__k">Corridor 04 &middot; KMP West / Haryana</span>
+            <h3>Jhajjar, Rohtak &amp; Bhiwani</h3>
+            <p>Rapid west-NCR movement linking mega-warehousing zones around Luhari &amp; Bahadurgarh with Rohtak industrial parks and Bhiwani.</p>
+            <div class="corridor-tags">
+              <span>Jhajjar</span><span>Luhari Parks</span><span>Bahadurgarh</span><span>IMT Rohtak</span><span>Bhiwani</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap cta-band__inner rv">
+        <h2>BOOK ANY DELHI NCR<br/>LANE IN MINUTES.</h2>
+        <div class="cta-band__btns">
+          <a href="contact.html" class="btn-sharp btn-sharp--white">Open Quote Console <span class="arrow">↗</span></a>
+          <a href="tel:+918882658843" class="btn-sharp btn-sharp--carbon" data-phone-link>Call Dispatch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h4>RAVIK &middot; Delhi NCR</h4>
+          <p>Owner-operated B2B freight &amp; warehouse transport fleet led by Vicky Kumar Sah (~10 years experience). 9 Tata Ace, 1 Bolero Pik-Up, 14ft &amp; 17ft closed containers, and 1 Maruti Suzuki Dzire cab.</p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services &amp; WoodenStreet</a></li>
+            <li><a href="fleet.html">Fleet &amp; Specs</a></li>
+            <li><a href="coverage.html">NCR Coverage Grid</a></li>
+            <li><a href="about.html">About Owner</a></li>
+            <li><a href="contact.html">Contact &amp; FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Industrial Belts</h4>
+          <ul>
+            <li>Delhi &middot; Gurugram &middot; Manesar</li>
+            <li>Faridabad &middot; Noida &middot; Ghaziabad</li>
+            <li>Bhiwadi &middot; Alwar &middot; Rewari</li>
+            <li>Sonipat &middot; Panipat &middot; Rohtak</li>
+            <li>Jhajjar &middot; Bhiwani</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Direct Desk</h4>
+          <ul>
+            <li>Vicky Kumar Sah</li>
+            <li><a href="tel:+918882658843" data-phone-text>+91 88826 58843</a></li>
+            <li><a href="mailto:kumar.vicky2000@gmail.com">kumar.vicky2000@gmail.com</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ghitorni,+Mehrauli-Gurgaon+Road,+Near+Gurukul+Library,+New+Delhi,+110030" target="_blank" rel="noopener">Ghitorni, MG Road, Near Gurukul Library, New Delhi 110030</a></li>
+            <li>GST Billing &amp; E-Way Ready</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 RAVIK Transport &amp; Logistics</span>
+        <span>Built For Delhi NCR Warehouses &amp; Industry</span>
+      </div>
+    </div>
+    <div class="footer-giant" aria-hidden="true">RAVIK<span>.</span></div>
+  </footer>
+
+  <a href="contact.html" class="wa-fab" data-wa-link aria-label="WhatsApp Dispatch">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.35 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zm-8.46 18.35h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.9 9.9 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.92 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+    <span>WhatsApp Quote</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
