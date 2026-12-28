@@ -6,9 +6,9 @@
 const RAVIK_CONFIG = {
   brand: 'RAVIK',
   owner: 'Vicky Kumar Sah',
-  phoneDisplay: '+91 XXXXX XXXXX',
-  whatsappNumber: '',                // e.g. '919876543210'
-  email: 'contact@raviktransport.in',
+  phoneDisplay: '+91 88826 58843',
+  whatsappNumber: '918882658843',
+  email: 'kumar.vicky2000@gmail.com',
   address: 'Delhi NCR (Update Address)'
 };
 
