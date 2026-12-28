@@ -9,7 +9,7 @@ const RAVIK_CONFIG = {
   phoneDisplay: '+91 88826 58843',
   whatsappNumber: '918882658843',
   email: 'kumar.vicky2000@gmail.com',
-  address: 'Delhi NCR (Update Address)'
+  address: 'Ghitorni, Mehrauli-Gurgaon Road, Near Gurukul Library, New Delhi, Delhi 110030'
 };
 
 const DELHI_HUB = { x: 348, y: 198 };
