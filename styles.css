@@ -446,7 +446,11 @@ section[id] {
 
 @media (max-width: 900px) {
   .hero__bg img {
-    object-position: 54% 38%;
+    object-position: 45% 50%;
+  }
+  .hero__vignette {
+    background:
+      linear-gradient(180deg, rgba(8, 9, 12, 0.72) 0%, rgba(8, 9, 12, 0.36) 28%, rgba(8, 9, 12, 0.84) 56%, rgba(8, 9, 12, 0.96) 100%);
   }
 }
 
