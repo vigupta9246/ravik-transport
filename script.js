@@ -205,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFleetSwitcher();
   initFaq();
   initQuoteConsole();
+  initReactBitsCraft();
 });
 
 function buildWaUrl(msg) {
@@ -580,5 +581,48 @@ function initQuoteConsole() {
     const el = document.getElementById(id);
     el?.addEventListener('input', () => el.closest('.cf-field')?.classList.remove('has-error'));
     el?.addEventListener('change', () => el.closest('.cf-field')?.classList.remove('has-error'));
+  });
+}
+
+/* React Bits-inspired motion craft: SpotlightCard, SplitFlap board settle, subtle Magnetic CTA */
+function initReactBitsCraft() {
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  // 1. SpotlightCard pointer-tracked radial glow
+  if (canHover) {
+    document.querySelectorAll('.portal-card, .fstrip-card, .step-cell').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+
+    // 2. Subtle magnetic pull on primary CTA buttons (max ±4px, keeps layout stable)
+    document.querySelectorAll('.btn-sharp--vermilion, .btn-sharp--white').forEach(btn => {
+      btn.addEventListener('pointermove', e => {
+        const rect = btn.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
+        btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      }, { passive: true });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // 3. SplitFlap-style crisp departure board settle when NCR city changes
+  ['b-city', 'b-hw', 'b-mode'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const mo = new MutationObserver(() => {
+      el.classList.remove('board-flap');
+      void el.offsetWidth;
+      el.classList.add('board-flap');
+    });
+    mo.observe(el, { childList: true });
   });
 }

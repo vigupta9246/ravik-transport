@@ -2457,3 +2457,60 @@ section[id] {
   .wa-fab span { display: none; }
   .wa-fab { padding: 14px; right: 16px; bottom: 16px; }
 }
+
+/* ============================================================
+   REACT BITS MOTION UPGRADES (Craft-calibrated, zero CLS)
+   SpotlightCard · SplitFlap board reveal · Magnetic primary CTA
+   ============================================================ */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portal-card,
+  .fstrip-card,
+  .step-cell {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portal-card::before,
+  .fstrip-card::before,
+  .step-cell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 280ms var(--ease-expo);
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 77, 21, 0.16),
+      transparent 68%
+    );
+    z-index: 1;
+  }
+
+  .portal-card:hover::before,
+  .fstrip-card:hover::before,
+  .step-cell:hover::before {
+    opacity: 1;
+  }
+
+  .portal-card > *,
+  .fstrip-card > *,
+  .step-cell > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+.board-flap {
+  display: inline-block;
+  animation: rbFlapIn 260ms var(--ease-expo);
+}
+
+@keyframes rbFlapIn {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-flap { animation: none !important; }
+}
