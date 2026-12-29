@@ -439,9 +439,15 @@ section[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 58%;
+  object-position: 12% 58%;
   transform: scale(1.06);
   animation: heroSettle 1.5s var(--ease-expo) forwards;
+}
+
+@media (max-width: 900px) {
+  .hero__bg img {
+    object-position: 54% 38%;
+  }
 }
 
 @keyframes heroSettle {
@@ -453,8 +459,8 @@ section[id] {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(96deg, rgba(8, 9, 12, 0.92) 0%, rgba(8, 9, 12, 0.72) 42%, rgba(8, 9, 12, 0.16) 76%, rgba(8, 9, 12, 0.34) 100%),
-    linear-gradient(180deg, rgba(8, 9, 12, 0.62) 0%, rgba(8, 9, 12, 0) 28%, rgba(8, 9, 12, 0.88) 100%);
+    linear-gradient(96deg, rgba(8, 9, 12, 0.92) 0%, rgba(8, 9, 12, 0.68) 32%, rgba(8, 9, 12, 0.08) 54%, rgba(8, 9, 12, 0.24) 100%),
+    linear-gradient(180deg, rgba(8, 9, 12, 0.56) 0%, rgba(8, 9, 12, 0) 26%, rgba(8, 9, 12, 0.86) 100%);
 }
 
 /* Subtle Architectural Crosshair Rule Lines */
@@ -501,7 +507,7 @@ section[id] {
   font-family: var(--font-poster);
   font-weight: 900;
   text-transform: uppercase;
-  font-size: clamp(3.8rem, 11.2vw, 9.6rem);
+  font-size: clamp(3.15rem, 8.2vw, 6.9rem);
   line-height: 0.85;
   letter-spacing: -0.02em;
   color: #FFFFFF;
